@@ -8,6 +8,7 @@ edition = "2021"
 
 [dependencies]
 thiserror = "2"
+anyhow = "1"
 
 # [[example]]
 # name = "day0"
