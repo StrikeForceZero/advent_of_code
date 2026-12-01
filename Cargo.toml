@@ -9,7 +9,3 @@ edition = "2021"
 [dependencies]
 thiserror = "2"
 anyhow = "1"
-
-# [[example]]
-# name = "day0"
-# path = "src/day0p1.rs"
