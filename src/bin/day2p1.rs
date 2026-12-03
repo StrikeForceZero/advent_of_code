@@ -36,7 +36,7 @@ fn process(input: &str) -> Result<usize, ProcessError> {
 }
 
 fn main() -> anyhow::Result<()> {
-    let result = process(&read_input(2)?.trim())?;
+    let result = process(&read_input(2)?)?;
     println!("{result}");
     Ok(())
 }
