@@ -20,17 +20,15 @@ fn is_valid_waypoint(waypoint: char) -> bool {
 }
 
 fn sort_input(input: &str) -> Result<String, ProcessError> {
-    let mut input = input.chars().into_iter().collect::<Vec<_>>();
+    let mut input = input.chars().collect::<Vec<_>>();
     for &target in input.iter() {
         if !is_valid_waypoint(target) {
             return Err(ProcessError::InvalidWaypoint(target))
         }
     }
-    input.sort_by(|&a, &b| {
-        let find_distance = |a, b| process_inner([a, b])
-            // SAFETY: unwraps covered by is_valid_waypoint above
-            .unwrap();
-        find_distance(b, a).cmp(&find_distance(a, b))
+    input.sort_unstable_by_key(|&target| {
+        let index = WAYPOINTS.find(target).unwrap();
+        (WAYPOINTS.len() - index) % WAYPOINTS.len()
     });
     let input = input.into_iter().collect::<String>();
     Ok(input)
@@ -58,7 +56,6 @@ fn process(input: &str) -> Result<usize, ProcessError> {
 
 fn main() -> anyhow::Result<()> {
     let input = read_input(2)?;
-    let input = sort_input(&input)?;
     let result = process(&input)?;
     println!("{result}");
     Ok(())
