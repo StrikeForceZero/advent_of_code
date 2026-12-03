@@ -1,5 +1,5 @@
-use thiserror::Error;
 use advent_of_code::read_input;
+use thiserror::Error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Tile {
@@ -25,9 +25,11 @@ impl TryFrom<char> for Tile {
 }
 
 fn map_input(input: &str) -> Result<Vec<Vec<Tile>>, TileTryFromCharError> {
-    input.lines().map(|row| row.chars().map(TryFrom::try_from).collect()).collect()
+    input
+        .lines()
+        .map(|row| row.chars().map(TryFrom::try_from).collect())
+        .collect()
 }
-
 
 fn process_inner(input: Vec<Vec<Tile>>) -> usize {
     let Some(first_row) = input.first() else {
@@ -37,10 +39,7 @@ fn process_inner(input: Vec<Vec<Tile>>) -> usize {
     let width = first_row.len();
     let height = input.len();
 
-    assert!(
-        input.iter().all(|row| row.len() == width),
-        "invalid grid"
-    );
+    assert!(input.iter().all(|row| row.len() == width), "invalid grid");
 
     let mut count = 0;
 
@@ -80,24 +79,25 @@ fn main() -> anyhow::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     fn process_trimmed(input: &str) -> Result<usize, TileTryFromCharError> {
         process(input.trim())
     }
-    
+
     #[test]
     fn test_process() -> anyhow::Result<()> {
-            assert_eq!(
-                process_trimmed(
-                    "
+        assert_eq!(
+            process_trimmed(
+                "
 #...#
 .....
 .....
 .....
 #...#
-               "),
-               Ok(1)
-            );
+               "
+            ),
+            Ok(1)
+        );
 
         assert_eq!(
             process_trimmed(
@@ -107,7 +107,8 @@ mod tests {
 ##.##
 .#.#.
 .##.#
-               "),
+               "
+            ),
             Ok(1)
         );
 
@@ -118,7 +119,8 @@ mod tests {
 .##.
 .##.
 #..#
-               "),
+               "
+            ),
             Ok(2)
         );
 
@@ -130,7 +132,8 @@ mod tests {
 ..#.#
 .....
 #.#.#
-               "),
+               "
+            ),
             Ok(2)
         );
 
@@ -144,7 +147,8 @@ mod tests {
 #...#..
 .......
 ..#...#
-               "),
+               "
+            ),
             Ok(2)
         );
 
@@ -156,10 +160,11 @@ mod tests {
 .....
 #.##.
 ..##.
-               "),
+               "
+            ),
             Ok(2)
-        ); 
-        
+        );
+
         assert_eq!(
             process_trimmed(
                 "
@@ -168,7 +173,8 @@ mod tests {
 #.#.#
 .....
 #.#.#
-               "),
+               "
+            ),
             Ok(5)
         );
 
@@ -180,10 +186,11 @@ mod tests {
 #####
 #####
 #####
-               "),
+               "
+            ),
             Ok(30)
         );
-        
+
         Ok(())
     }
 }

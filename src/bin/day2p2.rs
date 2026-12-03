@@ -1,7 +1,7 @@
+use advent_of_code::read_input;
 use std::iter::{Cycle, Iterator};
 use std::str::Chars;
 use thiserror::Error;
-use advent_of_code::read_input;
 
 #[derive(Error, Debug, PartialEq)]
 enum ProcessError {
@@ -23,7 +23,7 @@ fn sort_input(input: &str) -> Result<String, ProcessError> {
     let mut input = input.chars().collect::<Vec<_>>();
     for &target in input.iter() {
         if !is_valid_waypoint(target) {
-            return Err(ProcessError::InvalidWaypoint(target))
+            return Err(ProcessError::InvalidWaypoint(target));
         }
     }
     input.sort_unstable_by_key(|&target| {
@@ -34,7 +34,10 @@ fn sort_input(input: &str) -> Result<String, ProcessError> {
     Ok(input)
 }
 
-fn process_inner<T>(input: T) -> Result<usize, ProcessError> where T: IntoIterator<Item = char> {
+fn process_inner<T>(input: T) -> Result<usize, ProcessError>
+where
+    T: IntoIterator<Item = char>,
+{
     let mut waypoints = iter_waypoints()
         // skip the first one since we are already there
         .skip(1);
@@ -43,9 +46,7 @@ fn process_inner<T>(input: T) -> Result<usize, ProcessError> where T: IntoIterat
         if !is_valid_waypoint(target) {
             return Err(ProcessError::InvalidWaypoint(target));
         }
-        distance += waypoints
-            .position(|waypoint| waypoint == target)
-            .unwrap() + 1;
+        distance += waypoints.position(|waypoint| waypoint == target).unwrap() + 1;
     }
     Ok(distance)
 }

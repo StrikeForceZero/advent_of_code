@@ -31,7 +31,7 @@ mod data {
                 //  (u16, u32) takes 8 bytes including padding, versus 16 for (&u16, &u32).
                 .map(|(&key, &count)| (key, count))
                 .collect::<Vec<_>>();
-            
+
             counts.sort_by(|(_, a), (_, b)| b.cmp(a));
 
             let top_vec = counts
