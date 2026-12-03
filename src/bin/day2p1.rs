@@ -47,6 +47,9 @@ mod test {
 
     #[test]
     fn test1() -> anyhow::Result<()> {
+        assert_eq!(process("r"), Ok(6));
+        assert_eq!(process("rr"), Ok(12));
+        assert_eq!(process("rrr"), Ok(18));
         assert_eq!(process("roygbv"), Ok(11));
         assert_eq!(process("vbgyor"), Ok(30));
         assert_eq!(process("vvvvvv"), Ok(35));
